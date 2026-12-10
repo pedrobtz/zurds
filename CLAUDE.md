@@ -178,6 +178,10 @@ Calls `pedrobtz/r-actions` at `@v1`: `r-cmd-check.yml` (R-CMD-check),
 `valgrind.yml`, `lto.yml`, `gctorture.yml`, `rchk.yml`, `analyzers.yml`,
 `cran-special.yml`. R-CMD-check adds Windows R-devel and R 4.1 to the
 shared runners.
+`cran-release.yaml` (`cran-release.yml`) tags each CRAN submission when
+`CRAN-SUBMISSION` is committed and opens the `.9000` bump; `cran-checks.yaml`
+runs `cran-checks.yml` and `cran-accepted.yml` daily. Both write, so both are
+pinned to a commit (v1.56.0).
 `gates.yaml` runs `tools/check-symbols` and its canary, and
 `tools/run-standalone` over the full fixture matrix. `arch.yaml` (32-bit,
 musl) and `alloc-failure.yaml` (fails each allocation of

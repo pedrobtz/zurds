@@ -1,0 +1,31 @@
+# Two daily jobs from pedrobtz/r-actions, at a minute of their own.
+#
+# cran-checks files CRAN's check results as one issue: opened (assigned to the
+# owner) when a flavour, an additional check or a deadline needs attention,
+# updated with an @mention when the findings change, closed when every check
+# is OK again. A package not yet on CRAN passes quietly.
+#
+# cran-accepted closes out a release once CRAN publishes the version in
+# CRAN-SUBMISSION: it merges cran-release.yaml's post-release pull request,
+# closes the v<version> issue, opens the next version's issue in a milestone
+# due on the earliest next submission, and dates the reminder. It writes
+# contents, so it is pinned by commit SHA.
+on:
+  schedule:
+    - cron: "55 7 * * *"
+  workflow_dispatch:
+
+name: cran-checks
+
+jobs:
+  cran-checks:
+    uses: pedrobtz/r-actions/.github/workflows/cran-checks.yml@v1
+    permissions:
+      issues: write
+
+  cran-accepted:
+    uses: pedrobtz/r-actions/.github/workflows/cran-accepted.yml@45cfa07adfc8f1a981df10c8c7006e14fa931cf1 # v1.56.0
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
