@@ -34,7 +34,7 @@ A list of class `zurds_info` with elements:
 zurds_info()
 #> <zurds_info>
 #> zurds:          0.1.0
-#> zufast:         0.1.0 (self-test ok)
+#> zufast:         0.1.1 (self-test ok)
 #> max_depth:      512
 #> max_items:      100,000,000
 #> max_size:       17,179,869,184 bytes
