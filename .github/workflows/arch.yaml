@@ -4,7 +4,10 @@
 on:
   schedule:
     - cron: "0 17 * * 0"
+  # On a pull request, only `full-ci` runs this, once; a push does not
+  # (ci.md, Lean PRs).
   pull_request:
+    types: [labeled]
     paths:
       - ".github/workflows/arch.yaml"
   workflow_dispatch:
@@ -15,6 +18,10 @@ permissions: read-all
 
 jobs:
   arch:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/arch.yml@v1
     with:
       error-on: warning

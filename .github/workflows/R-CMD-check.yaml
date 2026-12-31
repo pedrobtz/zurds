@@ -4,9 +4,9 @@ on:
   schedule:
     - cron: "50 16 * * 0"
   workflow_dispatch:
-  # `labeled` so that adding `full-ci` to a pull request reruns it in full.
+  # `labeled` so that adding `full-ci` starts the full set (ci.md, Lean PRs).
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 
 name: R-CMD-check
 
