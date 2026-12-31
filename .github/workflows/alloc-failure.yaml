@@ -5,7 +5,10 @@
 on:
   schedule:
     - cron: "55 16 * * 0"
+  # On a pull request, only `full-ci` runs this, once; a push does not
+  # (ci.md, Lean PRs).
   pull_request:
+    types: [labeled]
     paths:
       - ".github/workflows/alloc-failure.yaml"
       - "tools/alloc-exercise.R"
@@ -17,6 +20,10 @@ permissions: read-all
 
 jobs:
   alloc-failure:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/alloc-failure.yml@v1
     with:
       # No JIT: a failed allocation in R's byte-code compiler kills R
